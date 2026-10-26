@@ -1,0 +1,19 @@
+name: Publish CPAS-AD 1.2.23 assets
+
+on:
+  push:
+    branches:
+      - publish-v1.2.23
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.2.23 payload/* --clobber
