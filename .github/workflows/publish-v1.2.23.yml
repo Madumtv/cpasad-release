@@ -1,9 +1,9 @@
-name: Publish CPAS-AD 1.2.26 assets
+name: Publish CPAS-AD 1.2.27 assets
 
 on:
   push:
     branches:
-      - publish-v1.2.26
+      - publish-v1.2.27
 
 permissions:
   contents: write
@@ -17,8 +17,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.2.26 >/dev/null 2>&1; then
-            gh release upload v1.2.26 payload/* --clobber
+          if gh release view v1.2.27 >/dev/null 2>&1; then
+            gh release upload v1.2.27 payload/* --clobber
           else
-            gh release create v1.2.26 payload/* --target main --title "CPAS-AD 1.2.26" --notes "Amélioration du chargement des tickets Mantis, gestion des créations rejetées en 400 et optimisation de la recherche."
+            gh release create v1.2.27 payload/* --target main --title "CPAS-AD 1.2.27" --notes "Correction du chargement et de la recherche des tickets Mantis, notamment dans les descriptions et les résultats parallèles."
           fi
